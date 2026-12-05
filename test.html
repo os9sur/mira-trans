@@ -399,6 +399,24 @@ td.c {
       return DEVICE_LABELS[record.device_type] || record.device_type || '—';
     }
 
+    // 管理后台统一显示北京时间，不受管理员电脑本地时区影响。
+    function formatBeijingDate(value) {
+      if (value == null || value === '') return '';
+      const timestamp = Number(value);
+      if (!Number.isFinite(timestamp) || timestamp <= 0) return '';
+
+      return new Intl.DateTimeFormat('zh-CN', {
+        timeZone: 'Asia/Shanghai',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23'
+      }).format(new Date(timestamp));
+    }
+
     function appendBrowserDiagnosticsCell(tr, record) {
   const td = document.createElement('td');
   td.className = 'browser-diagnostics';
@@ -598,7 +616,7 @@ td.c {
         const tr = document.createElement('tr');
         tr.appendChild(createSelectCell(type, record));
 
-        tr.appendChild(cell(record.ts ? new Date(record.ts).toLocaleString() : ''));
+        tr.appendChild(cell(formatBeijingDate(record.ts)));
         tr.appendChild(cell(formatDwell(record)));
         tr.appendChild(cell(formatDevice(record)));
         tr.appendChild(cell(formatDimension(record.viewport_width)));
@@ -661,7 +679,7 @@ td.c {
       }
       const description = type === 'feedback'
         ? `留言：${String(record.comment || '').trim().slice(0, 120) || '（无留言）'}\n浏览器：${record.browser || '未知'}\n国家：${countryName(record.country) || '未知'}`
-        : `城市：${record.city || '未知'}\n国家：${countryName(record.country) || '未知'}\n时间：${record.ts ? new Date(record.ts).toLocaleString() : ''}`;
+        : `城市：${record.city || '未知'}\n国家：${countryName(record.country) || '未知'}\n时间：${formatBeijingDate(record.ts)}`;
       if (!confirm(`确定删除这条${CONFIG[type].label}吗？此操作不可撤销。\n\n${description}`)) return;
       button.disabled = true;
       infoEl.textContent = '正在删除…';
