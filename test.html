@@ -495,7 +495,19 @@ td.c {
         ...(options.headers || {}),
         Authorization: 'Bearer ' + tokenEl.value.trim()
       };
-      const res = await fetch(API_BASE + path, { ...options, headers });
+
+      // 管理数据每次都重新请求，避免复用浏览器缓存。
+      const url = new URL(path, API_BASE);
+      if ((options.method || 'GET').toUpperCase() === 'GET') {
+        url.searchParams.set('_t', Date.now().toString());
+      }
+
+      const res = await fetch(url.toString(), {
+        ...options,
+        cache: 'no-store',
+        headers
+      });
+
       const data = await res.json().catch(() => null);
       if (!res.ok) {
         const error = new Error(data?.reason || (res.status === 401 ? '管理口令不正确' : `请求失败：${res.status}`));
@@ -720,8 +732,8 @@ td.c {
         document.getElementById('tab-' + name).setAttribute('aria-selected', String(active));
         document.getElementById('panel-' + name).hidden = !active;
       }
-      if (!loaded[type]) loadData(type);
-      else infoEl.textContent = `${CONFIG[type].label}：${rows[type].length} 条`;
+      // 每次切换标签都重新从 Worker 获取数据，不沿用旧的 rows 缓存。
+      loadData(type);
     }
 
     document.querySelectorAll('[data-tab]').forEach(button => {
