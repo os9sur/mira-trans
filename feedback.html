@@ -78,13 +78,14 @@
       margin: 10px 0;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 15.5px;
+      font-weight: 500;
       line-height: 1.6;
       cursor: pointer;
       color: #334155;
       transition:
-        background-color .15s,
-        box-shadow .15s;
+        background-color .15s ease,
+        box-shadow .15s ease;
     }
 
     label:hover {
@@ -105,9 +106,9 @@
       cursor: pointer;
       position: relative;
       transition:
-        border-color .15s,
-        background-color .15s,
-        transform .1s;
+        border-color .15s ease,
+        background-color .15s ease,
+        transform .1s ease;
     }
 
     label input:hover {
@@ -142,89 +143,68 @@
       color: #64748b;
     }
 
+    /* A real input-field appearance: solid white with a subtle recessed inner edge. */
     .reason-input {
       display: block;
       width: calc(100% - 62px);
-      height: 72px;
-      max-height: 0;
+      height: 60px;
+      min-height: 60px;
       box-sizing: border-box;
-      margin: 0 12px 0 50px;
-      padding: 0 12px;
-      border: 0 solid #22c55e;
+      margin: 0 12px 12px 50px;
+      padding: 8px 12px;
+      border: 2px solid #cbd5e1;
       border-radius: 9px;
-      background: rgba(255, 255, 255, .92);
+      background: #fff;
       color: #1d1d1f;
       font: inherit;
-      font-size: 15px;
-      line-height: 1.5;
-      opacity: 0;
-      overflow: hidden;
-      pointer-events: none;
-      transform: translateY(-8px) scale(.98);
-      box-shadow: 0 0 0 rgba(34, 197, 94, 0);
-
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+      opacity: 1;
+      resize: vertical;
+      overflow: auto;
+      box-shadow:
+        inset 0 2px 5px rgba(15, 23, 42, .10),
+        inset 0 1px 1px rgba(15, 23, 42, .06);
       transition:
-        max-height .32s cubic-bezier(.22, 1, .36, 1),
-        margin .32s cubic-bezier(.22, 1, .36, 1),
-        padding .32s cubic-bezier(.22, 1, .36, 1),
-        opacity .22s ease,
-        transform .32s cubic-bezier(.22, 1, .36, 1),
-        border-width .2s ease,
-        box-shadow .3s ease,
-        background-color .2s ease;
+        border-color .2s ease,
+        box-shadow .25s ease;
     }
 
     .reason-input::placeholder {
       color: #94a3b8;
       opacity: 1;
+      font-weight: 400;
     }
 
-    .reason-input.active {
-      max-height: 120px;
-      margin: -2px 12px 14px 50px;
-      padding: 9px 12px;
-      border-width: 2px;
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-      background: #fff;
-      box-shadow:
-        0 0 0 4px rgba(34, 197, 94, .20),
-        0 5px 18px rgba(34, 197, 94, .16);
-      resize: vertical;
-      overflow: auto;
+    .reason-input:hover:not(:focus) {
+      border-color: #94a3b8;
     }
 
     .reason-input:focus {
       outline: none;
+      border-color: #94a3b8;
+      box-shadow:
+        inset 0 2px 5px rgba(15, 23, 42, .12),
+        inset 0 1px 1px rgba(15, 23, 42, .06);
     }
 
-
-    @keyframes flashBorder {
-      0% {
-        transform: translateY(0) scale(1);
-        box-shadow:
-          0 0 0 0 rgba(34, 197, 94, 0),
-          0 0 0 rgba(34, 197, 94, 0);
-      }
-
-      35% {
-        transform: translateY(0) scale(1.012);
-        box-shadow:
-          0 0 0 6px rgba(34, 197, 94, .28),
-          0 8px 28px rgba(34, 197, 94, .28);
-      }
-
-      100% {
-        transform: translateY(0) scale(1);
-        box-shadow:
-          0 0 0 4px rgba(34, 197, 94, .20),
-          0 5px 18px rgba(34, 197, 94, .16);
-      }
+    /* Selected inputs get a clear but restrained green edge, without moving. */
+    .reason-item.is-selected .reason-input {
+      border: 2px solid #22c55e;
+      background: #fff;
+      box-shadow:
+        0 0 0 2px rgba(34, 197, 94, .09),
+        inset 0 2px 5px rgba(15, 23, 42, .08),
+        inset 0 1px 1px rgba(15, 23, 42, .05);
     }
 
-    .reason-input.flash {
-      animation: flashBorder .7s cubic-bezier(.2, .8, .2, 1);
+    .reason-item.is-selected .reason-input:focus {
+      border-color: #16a34a;
+      box-shadow:
+        0 0 0 2px rgba(34, 197, 94, .12),
+        inset 0 2px 5px rgba(15, 23, 42, .08),
+        inset 0 1px 1px rgba(15, 23, 42, .05);
     }
 
     html[dir="rtl"] label {
@@ -232,15 +212,10 @@
     }
 
     html[dir="rtl"] .reason-input {
-      margin-left: 12px;
-      margin-right: 50px;
+      margin-left: 14px;
+      margin-right: 52px;
       direction: rtl;
       text-align: right;
-    }
-
-    html[dir="rtl"] .reason-input.active {
-      margin-left: 12px;
-      margin-right: 50px;
     }
 
     #submit {
@@ -309,7 +284,6 @@
     }
 
     @keyframes submit-glow-pulse {
-
       0%,
       100% {
         box-shadow:
@@ -426,8 +400,9 @@
       }
 
       label {
-        padding: 10px 8px;
+        padding: 11px 10px;
         gap: 10px;
+        font-size: 15px;
       }
 
       label input {
@@ -436,32 +411,26 @@
       }
 
       label input:checked::after {
-        left: 7px;
-        top: 2px;
-        width: 6px;
+        left: 6px;
+        top: 1px;
+        width: 7px;
         height: 12px;
       }
 
       .reason-input {
-        width: calc(100% - 54px);
+        width: calc(100% - 56px);
+        height: 62px;
+        min-height: 62px;
         margin-left: 44px;
-        margin-right: 10px;
-      }
-
-      .reason-input.active {
-        margin-left: 44px;
-        margin-right: 10px;
+        margin-right: 12px;
+        margin-bottom: 12px;
       }
 
       html[dir="rtl"] .reason-input {
-        margin-left: 10px;
+        margin-left: 12px;
         margin-right: 44px;
       }
 
-      html[dir="rtl"] .reason-input.active {
-        margin-left: 10px;
-        margin-right: 44px;
-      }
 
       #submit {
         width: auto;
@@ -937,17 +906,11 @@
         return;
       }
 
-      const key = e.target.value;
-
-      if (key === 'prefer_not_to_answer' && e.target.checked) {
+      if (e.target.value === 'prefer_not_to_answer' && e.target.checked) {
         reasonsEl.querySelectorAll('input[name="reason"]').forEach(input => {
           if (input !== e.target) {
             input.checked = false;
           }
-        });
-
-        reasonsEl.querySelectorAll('.reason-input').forEach(input => {
-          input.classList.remove('active', 'flash');
         });
       } else if (e.target.checked) {
         const preferNotInput = reasonsEl.querySelector(
@@ -959,28 +922,41 @@
         }
       }
 
-      const detailInput = reasonsEl.querySelector(
-        `.reason-input[data-reason="${key}"]`
-      );
+      syncReasonSelectionStyles();
+    });
 
-      if (!detailInput) {
+    function syncReasonSelectionStyles() {
+      reasonsEl.querySelectorAll('.reason-item').forEach(item => {
+        const checkbox = item.querySelector('input[name="reason"]');
+        item.classList.toggle('is-selected', Boolean(checkbox && checkbox.checked));
+      });
+    }
+
+    // Typing a detail is itself an indication that the corresponding reason applies.
+    reasonsEl.addEventListener('input', (e) => {
+      if (!e.target.matches('.reason-input') || !e.target.value.trim()) {
         return;
       }
 
-      if (e.target.checked) {
-        detailInput.classList.add('active');
-        detailInput.classList.remove('flash');
+      const key = e.target.dataset.reason;
+      const reasonCheckbox = reasonsEl.querySelector(
+        `input[name="reason"][value="${key}"]`
+      );
+      const preferNotInput = reasonsEl.querySelector(
+        'input[name="reason"][value="prefer_not_to_answer"]'
+      );
 
-        void detailInput.offsetWidth;
-
-        detailInput.classList.add('flash');
-
-        requestAnimationFrame(() => {
-          detailInput.focus();
-        });
-      } else {
-        detailInput.classList.remove('active', 'flash');
+      if (preferNotInput) {
+        preferNotInput.checked = false;
       }
+
+      const wasChecked = Boolean(reasonCheckbox && reasonCheckbox.checked);
+      if (reasonCheckbox) {
+        reasonCheckbox.checked = true;
+      }
+
+      // Typing checks the matching reason, but never animates or shifts the field.
+      syncReasonSelectionStyles();
     });
 
     document.getElementById('submit').addEventListener('click', (e) => {
