@@ -861,6 +861,7 @@
     const reasonsEl = document.getElementById('reasons');
 
     REASONS.forEach((reason, i) => {
+      if (reason.key === 'other_reason') return;
       const item = document.createElement('div');
       item.className = 'reason-item';
 
@@ -877,26 +878,28 @@
       label.append(input, span);
       item.appendChild(label);
 
-      if (
-        reason.key === 'site_broken' ||
-        reason.key === 'missing_feature' ||
-        reason.key === 'other_reason'
-      ) {
-        const detailInput = document.createElement('textarea');
+      // Temporarily hide all optional feedback text fields.
+      // if (
+      //   reason.key === 'site_broken' ||
+      //   reason.key === 'missing_feature' ||
+      //   reason.key === 'other_reason'
+      // ) {
+      //   const detailInput = document.createElement('textarea');
 
-        detailInput.className = 'reason-input';
-        detailInput.rows = 2;
-        detailInput.dataset.reason = reason.key;
-        detailInput.maxLength = 1000;
-        detailInput.autocomplete = 'off';
-        detailInput.placeholder = reason.placeholder;
-        detailInput.setAttribute(
-          'aria-label',
-          reason.placeholder
-        );
+      //   detailInput.className = 'reason-input';
+      //   detailInput.rows = 2;
+      //   detailInput.dataset.reason = reason.key;
+      //   detailInput.maxLength = 1000;
+      //   detailInput.autocomplete = 'off';
+      //   detailInput.placeholder = reason.placeholder;
+      //   detailInput.setAttribute(
+      //     'aria-label',
+      //     reason.placeholder
+      //   );
 
-        item.appendChild(detailInput);
-      }
+      //   item.appendChild(detailInput);
+      // }
+      
 
       reasonsEl.appendChild(item);
     });
