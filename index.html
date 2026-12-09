@@ -23,13 +23,8 @@
             --transition-smooth: all 0.2s ease;
         }
 
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
             background: var(--bg-color);
@@ -45,19 +40,9 @@
             text-rendering: optimizeLegibility;
         }
 
-        .container {
-            max-width: 900px;
-            width: 100%;
-        }
-
-        .hero {
-            text-align: center;
-            margin-bottom: 72px;
-        }
-
-        .logo-link {
-            display: inline-block;
-        }
+        .container { max-width: 900px; width: 100%; }
+        .hero { text-align: center; margin-bottom: 72px; }
+        .logo-link { display: inline-block; }
 
         .logo-link img.main-logo {
             max-width: 94px;
@@ -67,9 +52,7 @@
             transition: var(--transition-smooth);
         }
 
-        .logo-link:hover img.main-logo {
-            transform: scale(1.02);
-        }
+        .logo-link:hover img.main-logo { transform: scale(1.02); }
 
         h1 {
             color: var(--text-bright);
@@ -216,9 +199,7 @@
             font-weight: 500;
         }
 
-        .lang-btn:hover {
-            color: var(--text-bright);
-        }
+        .lang-btn:hover { color: var(--text-bright); }
 
         .lang-btn.active {
             background: #48484a;
@@ -235,15 +216,8 @@
             font-size: 0.85rem;
         }
 
-        footer a {
-            color: #2997ff;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: #64b5ff;
-            text-decoration: underline;
-        }
+        footer a { color: #2997ff; text-decoration: none; }
+        footer a:hover { color: #64b5ff; text-decoration: underline; }
 
         a:focus-visible,
         button:focus-visible {
@@ -252,54 +226,22 @@
         }
 
         @media (max-width: 768px) {
-            body {
-                padding: 85px 20px 40px;
-            }
-
-            .hero {
-                margin-bottom: 55px;
-            }
-
-            h1 {
-                font-size: 2.35rem;
-            }
-
-            .sub-tagline {
-                font-size: 1.05rem;
-            }
-
-            h2 {
-                font-size: 1.65rem;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .feature-card {
-                padding: 22px;
-            }
-
-            .lang-switcher {
-                top: 14px;
-                right: 14px;
-            }
+            body { padding: 85px 20px 40px; }
+            .hero { margin-bottom: 55px; }
+            h1 { font-size: 2.35rem; }
+            .sub-tagline { font-size: 1.05rem; }
+            h2 { font-size: 1.65rem; }
+            .features-grid { grid-template-columns: 1fr; gap: 14px; }
+            .feature-card { padding: 22px; }
+            .lang-switcher { top: 14px; right: 14px; }
         }
 
         @media (max-width: 400px) {
-            .lang-btn {
-                padding: 7px 9px;
-                font-size: 0.78rem;
-            }
-
-            .download-link {
-                padding: 10px 19px;
-            }
+            .lang-btn { padding: 7px 9px; font-size: 0.78rem; }
+            .download-link { padding: 10px 19px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-
             *,
             *::before,
             *::after {
@@ -348,8 +290,8 @@
                     class="download-link">Chrome</a>
                 <a href="https://microsoftedge.microsoft.com/addons/detail/ofhlbeoigddhlpompkgbmbdhpbffmife"
                     target="_blank" class="download-link">Edge</a>
-                <a href="https://addons.mozilla.org/zh-CN/firefox/addon/mira-translator/" target="_blank"
-                    class="download-link">Firefox</a>
+                <a href="https://chromewebstore.google.com/detail/hmmllfdmkbmmfffjekhmmbhhfhhnocmn" target="_blank"
+                    class="download-link" title="Install from the Chrome Web Store">Brave</a>
             </div>
         </div>
 
@@ -391,7 +333,7 @@
             <div class="feature-card">
                 <h3 data-i18n="feat_mobile_title"> Mobile Support</h3>
                 <p data-i18n="feat_mobile_desc">Fully compatible with mobile browsers supporting extensions (e.g.,
-                    Firefox and Edge on Android) for on-the-go translation.</p>
+                    Brave and Edge on Android) for on-the-go translation.</p>
             </div>
         </div>
 
@@ -425,7 +367,7 @@
                 feat_vocab_title: ' Vocabulary Learning',
                 feat_vocab_desc: 'Save words directly from translated text into a local list with context and phonetics. Review and cross-device sync ready.',
                 feat_mobile_title: ' Mobile Support',
-                feat_mobile_desc: 'Fully compatible with mobile browsers supporting extensions (e.g., Firefox and Edge on Android) for on-the-go translation.'
+                feat_mobile_desc: 'Fully compatible with mobile browsers supporting extensions (e.g., Brave and Edge on Android) for on-the-go translation.'
             },
             'zh-Hans': {
                 hero_title: 'Mira 翻译',
@@ -446,7 +388,7 @@
                 feat_vocab_title: ' 沉浸式生词本',
                 feat_vocab_desc: '在阅读与观看视频时，一键将单词、音标及所在语境原句一并存入本地生词本，随时复习与导出。',
                 feat_mobile_title: ' 移动端扩展支持',
-                feat_mobile_desc: '完美适配支持扩展程序的移动端浏览器（如 Android 端的 Firefox 与 Microsoft Edge），随时随地无缝翻译。'
+                feat_mobile_desc: '完美适配支持扩展程序的移动端浏览器（如 Android 端的 Brave 与 Microsoft Edge），随时随地无缝翻译。'
             },
             'zh-Hant': {
                 hero_title: 'Mira 翻譯',
@@ -467,7 +409,7 @@
                 feat_vocab_title: ' 沉浸式單字本',
                 feat_vocab_desc: '在閱讀與觀看影片時，一鍵將單字、音標及所在語境原句一併存入本地單字本，隨時複習與匯出。',
                 feat_mobile_title: ' 移動端擴充功能支援',
-                feat_mobile_desc: '完美適配支援擴充功能的移動端瀏覽器（如 Android 端的 Firefox 與 Microsoft Edge），隨時隨地無縫翻譯。'
+                feat_mobile_desc: '完美適配支援擴充功能的行動瀏覽器（如 Android 版的 Brave 與 Microsoft Edge），隨時隨地無縫翻譯。'
             },
             'ja': {
                 hero_title: 'Mira Translator',
@@ -488,7 +430,7 @@
                 feat_vocab_title: ' 単語学習機能',
                 feat_vocab_desc: '翻訳テキストから単語を文脈や発音記号とともにローカルリストに直接保存。復習やデバイス間の同期に対応。',
                 feat_mobile_title: ' モバイルサポート',
-                feat_mobile_desc: '拡張機能をサポートするモバイルブラウザ（Android 版の Firefox や Edge など）と完全に互換性があり、外出先でもシームレスに翻訳。'
+                feat_mobile_desc: '拡張機能をサポートするモバイルブラウザ（Android 版の Brave や Edge など）に対応し、外出先でもシームレスに翻訳できます。'
             }
         };
 
