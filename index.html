@@ -1,477 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noai, noimageai">
-    <title>Mira Translator | Immersive Web & YouTube Translation</title>
-
-    <meta name="description"
-        content="Mira Translator: A free, 0.3MB ultra-lightweight open-source translation extension. Supports immersive web translation, YouTube bilingual subtitles, and multi-engine AI (ChatGPT, Claude, Gemini).">
-    <meta name="author" content="David Bai">
-
-    <style>
-        :root {
-            --bg-color: #1c1c1e;
-            --text-main: #d1d1d6;
-            --text-bright: #f5f5f7;
-            --accent-blue: #0a84ff;
-            --accent-glow: transparent;
-            --card-bg: #2c2c2e;
-            --border-color: #3a3a3c;
-            --transition-smooth: all 0.2s ease;
-        }
-
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: var(--bg-color);
-            color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-                "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.7;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            padding: 75px 24px 60px;
-            -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
-        }
-
-        .container { max-width: 900px; width: 100%; }
-        .hero { text-align: center; margin-bottom: 72px; }
-        .logo-link { display: inline-block; }
-
-        .logo-link img.main-logo {
-            max-width: 94px;
-            margin-bottom: 24px;
-            border-radius: 21px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-            transition: var(--transition-smooth);
-        }
-
-        .logo-link:hover img.main-logo { transform: scale(1.02); }
-
-        h1 {
-            color: var(--text-bright);
-            font-size: clamp(2.4rem, 5vw, 3.2rem);
-            font-weight: 650;
-            letter-spacing: -0.045em;
-            line-height: 1.15;
-            margin: 10px 0 16px;
-        }
-
-        .sub-tagline {
-            color: #a1a1a6;
-            font-size: 1.15rem;
-            font-weight: 400;
-            letter-spacing: -0.015em;
-            margin-bottom: 30px;
-        }
-
-        .badges-container {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 28px;
-            flex-wrap: wrap;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: #2c2c2e;
-            border: 1px solid #3a3a3c;
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            color: #c7c7cc;
-            font-weight: 500;
-        }
-
-        .hero>p {
-            max-width: 650px;
-            margin: 0 auto;
-            color: #a1a1a6 !important;
-            font-size: 1rem;
-            line-height: 1.85;
-        }
-
-        .cta-wrapper {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 34px;
-        }
-
-        .download-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 11px 25px;
-            text-decoration: none;
-            font-size: 0.94rem;
-            font-weight: 600;
-            color: #1c1c1e;
-            background: #e5e5ea;
-            border: 1px solid #e5e5ea;
-            border-radius: 980px;
-            transition: var(--transition-smooth);
-        }
-
-        .download-link:hover {
-            background: #ffffff;
-            border-color: #ffffff;
-            transform: translateY(-1px);
-        }
-
-        h2 {
-            color: var(--text-bright);
-            font-size: 1.9rem;
-            font-weight: 650;
-            letter-spacing: -0.035em;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-            margin: 40px 0;
-        }
-
-        .feature-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 25px;
-            transition: var(--transition-smooth);
-        }
-
-        .feature-card:hover {
-            background: #303032;
-            border-color: #505054;
-        }
-
-        .feature-card h3 {
-            color: var(--text-bright);
-            margin: 0 0 12px;
-            font-size: 1.12rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .feature-card p {
-            color: #a1a1a6;
-            font-size: 0.94rem;
-            line-height: 1.8;
-            margin: 0;
-        }
-
-        .lang-switcher {
-            position: fixed;
-            top: 20px;
-            right: 24px;
-            display: flex;
-            gap: 2px;
-            z-index: 1000;
-            background: #2c2c2e;
-            padding: 5px;
-            border-radius: 980px;
-            border: 1px solid #444446;
-        }
-
-        .lang-btn {
-            background: transparent;
-            border: none;
-            color: #a1a1a6;
-            padding: 7px 12px;
-            border-radius: 980px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-            font-weight: 500;
-        }
-
-        .lang-btn:hover { color: var(--text-bright); }
-
-        .lang-btn.active {
-            background: #48484a;
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 76px;
-            padding-top: 28px;
-            border-top: 1px solid #3a3a3c;
-            color: #86868b;
-            font-size: 0.85rem;
-        }
-
-        footer a { color: #2997ff; text-decoration: none; }
-        footer a:hover { color: #64b5ff; text-decoration: underline; }
-
-        a:focus-visible,
-        button:focus-visible {
-            outline: 2px solid var(--accent-blue);
-            outline-offset: 3px;
-        }
-
-        @media (max-width: 768px) {
-            body { padding: 85px 20px 40px; }
-            .hero { margin-bottom: 55px; }
-            h1 { font-size: 2.35rem; }
-            .sub-tagline { font-size: 1.05rem; }
-            h2 { font-size: 1.65rem; }
-            .features-grid { grid-template-columns: 1fr; gap: 14px; }
-            .feature-card { padding: 22px; }
-            .lang-switcher { top: 14px; right: 14px; }
-        }
-
-        @media (max-width: 400px) {
-            .lang-btn { padding: 7px 9px; font-size: 0.78rem; }
-            .download-link { padding: 10px 19px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noai, noimageai">
+<title>Mira Translator | Immersive Web & YouTube Translation</title>
+<meta name="description" content="Mira Translator is a privacy-focused browser extension for web, PDF, EPUB, YouTube and X translation, AI-assisted language learning, vocabulary tools and cross-device sync.">
+<style>
+:root{color-scheme:light;--text:#24292f;--muted:#656d76;--blue:#0969da;--line:#d8dee4;--soft:#f6f8fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:76px 24px 56px;background:#fff;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}.container{max-width:900px;width:100%;margin:auto}.lang-switcher{position:fixed;top:18px;right:22px;display:flex;gap:3px;padding:5px;background:var(--soft);border:1px solid var(--line);border-radius:24px;z-index:10}.lang-btn{border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:20px;cursor:pointer;font-size:13px}.lang-btn.active{background:#eaeef2;color:#24292f;font-weight:600}.hero{text-align:center;margin:0 auto 62px}.logo-link{display:inline-block}.main-logo{width:94px;height:94px;object-fit:contain;margin-bottom:20px;border-radius:20px}.hero h1{font-size:clamp(2.3rem,5vw,3.2rem);line-height:1.15;letter-spacing:-.04em;margin:8px 0 14px;color:#171717}.sub-tagline{font-size:1.12rem;color:var(--muted);margin-bottom:26px}.badges{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:25px}.badge{background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:5px 12px;font-size:.82rem;color:#57606a}.hero-desc{max-width:650px;margin:0 auto;color:var(--muted)}.platform-notice{max-width:720px;margin:34px auto 0;padding:24px 26px;text-align:left;background:#fff1f0;border:1px solid #e6a09d;border-radius:12px;color:#4b2422;box-shadow:0 2px 8px rgba(120,35,30,.06)}.platform-notice strong{display:block;color:#a12622;font-size:1.28rem;line-height:1.35;margin-bottom:10px}.notice-desc{display:block;font-size:1rem;line-height:1.75;margin-bottom:18px}.notice-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;background:#b42318;color:#fff!important;border-radius:7px;font-size:.96rem;font-weight:650;line-height:1.4;text-decoration:none!important}.notice-link:hover{background:#912018;text-decoration:none!important}.platform-notice a,a{color:var(--blue);text-decoration:none}.platform-notice a:hover,a:hover{text-decoration:underline}.cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}.download{display:inline-flex;align-items:center;justify-content:center;padding:10px 24px;border-radius:24px;background:#24292f;color:#fff;text-decoration:none;font-weight:600;font-size:.93rem}.download:hover{background:#424a53;text-decoration:none}.full-description{margin-top:60px}.full-description h2{text-align:center;font-size:1.85rem;letter-spacing:-.03em;margin:0 0 28px;color:#171717}.description-content{font-size:.96rem;line-height:1.8}.description-content h3{font-size:1.1rem;margin:28px 0 8px;color:#24292f}.description-content p{margin:0 0 14px}.description-content ul{padding-left:23px;margin:8px 0 18px}.description-content li{padding-left:3px;margin:4px 0}.description-content .intro{margin-bottom:20px}footer{text-align:center;margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:#777;font-size:.85rem}footer a{color:var(--blue)}@media(max-width:600px){.platform-notice{padding:20px 18px;margin-top:28px}.platform-notice strong{font-size:1.18rem}.notice-link{width:100%;text-align:center}body{padding:82px 18px 40px}.lang-switcher{top:12px;right:12px}.lang-btn{padding:6px 9px}.hero{margin-bottom:48px}.full-description{margin-top:48px}}
+</style>
 </head>
-
 <body>
-    <!-- Language Navigation -->
-    <div class="lang-switcher">
-        <button class="lang-btn" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" onclick="setLang('zh-Hans')">简</button>
-        <button class="lang-btn" onclick="setLang('zh-Hant')">繁</button>
-        <button class="lang-btn" onclick="setLang('ja')">日</button>
-    </div>
-
-    <div class="container">
-        <!-- Hero -->
-        <div class="hero">
-            <a href="https://github.com/os9sur/MiraTranslator" target="_blank" class="logo-link">
-                <img src="logo.png" alt="Mira Translator Logo" class="main-logo"
-                    onerror="this.src='https://via.placeholder.com/100/161b22/58a6ff?text=Mira'">
-            </a>
-
-            <h1 data-i18n="hero_title">Mira Translator</h1>
-            <div class="sub-tagline" data-i18n="hero_tagline">Ultra-lightweight AI Gateway — Vanilla JS for immersive
-                reading.</div>
-
-            <div class="badges-container">
-                <div class="badge" data-i18n="badge_size">Ultra-lightweight</div>
-                <div class="badge" data-i18n="badge_privacy">Privacy First (Local API)</div>
-                <div class="badge" style="display:none;" data-i18n="badge_open">100% Open Source</div>
-            </div>
-
-            <p style="max-width: 600px; margin: 0 auto; color: #8b949e;" data-i18n="hero_desc">
-                Designed around personal workflows. No bloat, no servers, just pure vanilla JavaScript connecting your
-                browser directly to LLMs.
-            </p>
-
-            <div class="cta-wrapper">
-                <a href="https://chromewebstore.google.com/detail/hmmllfdmkbmmfffjekhmmbhhfhhnocmn" target="_blank"
-                    class="download-link">Chrome</a>
-                <a href="https://microsoftedge.microsoft.com/addons/detail/ofhlbeoigddhlpompkgbmbdhpbffmife"
-                    target="_blank" class="download-link">Edge</a>
-                <a href="https://chromewebstore.google.com/detail/hmmllfdmkbmmfffjekhmmbhhfhhnocmn" target="_blank"
-                    class="download-link" title="Install from the Chrome Web Store">Brave</a>
-            </div>
-        </div>
-
-        <h2 style="text-align: center; color: var(--text-bright); margin-bottom: 40px;" data-i18n="features_title">Core
-            Features & Architecture</h2>
-
-        <!-- Features Matrix -->
-        <div class="features-grid">
-            <div class="feature-card">
-                <h3 data-i18n="feat_engine_title"> Multi-Engine Support</h3>
-                <p data-i18n="feat_engine_desc">Compatible with ChatGPT, Claude, Gemini, DeepL, SiliconFlow, and local
-                    models (Ollama). Configure custom API endpoints seamlessly.</p>
-            </div>
-
-            <div class="feature-card">
-                <h3 data-i18n="feat_visual_title"> Visual Element Picker</h3>
-                <p data-i18n="feat_visual_desc">Skip layout breakage. Mira focuses on main content areas out of the box.
-                    Select or exclude specific DOM elements visually without coding.</p>
-            </div>
-
-            <div class="feature-card">
-                <h3 data-i18n="feat_youtube_title"> YouTube Integration</h3>
-                <p data-i18n="feat_youtube_desc">Dual-language subtitle rendering with player adjustments. Click any
-                    word to translate via AI context-awareness.</p>
-            </div>
-
-            <div class="feature-card">
-                <h3 data-i18n="feat_sync_title"> WebDAV & Drive Sync</h3>
-                <p data-i18n="feat_sync_desc">Supports syncing your customized API configurations and saved vocabulary
-                    lists securely via Google Drive or WebDAV.</p>
-            </div>
-
-            <div class="feature-card">
-                <h3 data-i18n="feat_vocab_title"> Vocabulary Learning</h3>
-                <p data-i18n="feat_vocab_desc">Save words directly from translated text into a local list with context
-                    and phonetics. Review and cross-device sync ready.</p>
-            </div>
-
-            <div class="feature-card">
-                <h3 data-i18n="feat_mobile_title"> Mobile Support</h3>
-                <p data-i18n="feat_mobile_desc">Fully compatible with mobile browsers supporting extensions (e.g.,
-                    Brave and Edge on Android) for on-the-go translation.</p>
-            </div>
-        </div>
-
-        <footer>
-            <p>
-                <strong>Mira Translator</strong> Copyright © 2026 David Bai. All rights reserved.
-                <br><span style="font-size: 0.8rem; margin-top: 10px; display: inline-block;">Contact: <a
-                        href="mailto:mira.studio@proton.me">mira.studio@proton.me</a></span>
-            </p>
-        </footer>
-    </div>
-
-    <script>
-        const i18n = {
-            'en': {
-                hero_title: 'Mira Translator',
-                hero_tagline: 'Ultra-lightweight AI Gateway — Vanilla JS for immersive reading.',
-                badge_size: 'Ultra-lightweight',
-                badge_privacy: 'Privacy First (Local API)',
-                badge_open: '100% Open Source',
-                hero_desc: 'Designed around personal workflows. No bloat, no intermediary servers, just pure vanilla JavaScript connecting your browser directly to LLMs.',
-                features_title: 'Core Features & Architecture',
-                feat_engine_title: ' Multi-Engine Support',
-                feat_engine_desc: 'Compatible with ChatGPT, Claude, Gemini, DeepL, SiliconFlow, and local models (Ollama). Configure custom API endpoints seamlessly.',
-                feat_visual_title: ' Visual Element Picker',
-                feat_visual_desc: 'Skip layout breakage. Mira focuses on main content areas out of the box. Select or exclude specific DOM elements visually without coding.',
-                feat_youtube_title: ' YouTube Integration',
-                feat_youtube_desc: 'Dual-language subtitle rendering with player adjustments. Click any word to translate via AI context-awareness.',
-                feat_sync_title: ' WebDAV & Drive Sync',
-                feat_sync_desc: 'Supports syncing your customized API configurations and saved vocabulary lists securely via Google Drive or WebDAV.',
-                feat_vocab_title: ' Vocabulary Learning',
-                feat_vocab_desc: 'Save words directly from translated text into a local list with context and phonetics. Review and cross-device sync ready.',
-                feat_mobile_title: ' Mobile Support',
-                feat_mobile_desc: 'Fully compatible with mobile browsers supporting extensions (e.g., Brave and Edge on Android) for on-the-go translation.'
-            },
-            'zh-Hans': {
-                hero_title: 'Mira 翻译',
-                hero_tagline: '极致轻量的 AI 翻译网关 — 沉浸式阅读体验',
-                badge_size: '极致轻量',
-                badge_privacy: '隐私至上 (本地密钥)',
-                badge_open: '100% 开源',
-                hero_desc: '无中转服务器，无追踪代码。使用原生 JavaScript 构建，将浏览器与大语言模型直接连接。',
-                features_title: '核心功能与技术架构',
-                feat_engine_title: ' 多引擎与本地大模型',
-                feat_engine_desc: '全面支持 ChatGPT、Claude、Gemini、DeepL、SiliconFlow 以及 Ollama 等本地模型。支持自定义 API 代理节点。',
-                feat_visual_title: ' 可视化区域拾取',
-                feat_visual_desc: '告别排版错乱。默认聚焦主内容区，并支持通过所见即所得的方式，一键包含或排除特定的网页元素。',
-                feat_youtube_title: ' YouTube 深度集成',
-                feat_youtube_desc: '原生级双语字幕渲染与播放器样式优化，结合 AI 上下文感知，支持在字幕上即时点按查词。',
-                feat_sync_title: ' WebDAV 与云盘同步',
-                feat_sync_desc: '通过 Google Drive 或自定义 WebDAV 私密同步你的 API 配置、自定义外观样式与个人生词本。',
-                feat_vocab_title: ' 沉浸式生词本',
-                feat_vocab_desc: '在阅读与观看视频时，一键将单词、音标及所在语境原句一并存入本地生词本，随时复习与导出。',
-                feat_mobile_title: ' 移动端扩展支持',
-                feat_mobile_desc: '完美适配支持扩展程序的移动端浏览器（如 Android 端的 Brave 与 Microsoft Edge），随时随地无缝翻译。'
-            },
-            'zh-Hant': {
-                hero_title: 'Mira 翻譯',
-                hero_tagline: '極致輕量的 AI 翻譯網關 — 沉浸式閱讀體驗',
-                badge_size: '極致輕量',
-                badge_privacy: '隱私至上 (本地密鑰)',
-                badge_open: '100% 開源',
-                hero_desc: '無中轉伺服器，無追蹤代碼。使用原生 JavaScript 構建，將瀏覽器與大型語言模型直接連接。',
-                features_title: '核心功能與技術架構',
-                feat_engine_title: ' 多引擎與本地大模型',
-                feat_engine_desc: '全面支援 ChatGPT、Claude、Gemini、DeepL、SiliconFlow 以及 Ollama 等本地模型。支援自定義 API 代理節點。',
-                feat_visual_title: ' 可視化區域拾取',
-                feat_visual_desc: '告別排版錯亂。默認聚焦主內容區，並支援透過所見即所得的方式，一鍵包含或排除特定的網頁元素。',
-                feat_youtube_title: ' YouTube 深度整合',
-                feat_youtube_desc: '原生級雙語字幕渲染與播放器樣式優化，結合 AI 上下文感知，支援在字幕上即時點按查詞。',
-                feat_sync_title: ' WebDAV 與雲端同步',
-                feat_sync_desc: '透過 Google Drive 或自定義 WebDAV 私密同步你的 API 配置、自定義外觀樣式與個人單字本。',
-                feat_vocab_title: ' 沉浸式單字本',
-                feat_vocab_desc: '在閱讀與觀看影片時，一鍵將單字、音標及所在語境原句一併存入本地單字本，隨時複習與匯出。',
-                feat_mobile_title: ' 移動端擴充功能支援',
-                feat_mobile_desc: '完美適配支援擴充功能的行動瀏覽器（如 Android 版的 Brave 與 Microsoft Edge），隨時隨地無縫翻譯。'
-            },
-            'ja': {
-                hero_title: 'Mira Translator',
-                hero_tagline: '超軽量 AI ゲートウェイ — 没入型リーディング',
-                badge_size: '超軽量',
-                badge_privacy: 'プライバシー重視 (ローカル API)',
-                badge_open: '100% オープンソース',
-                hero_desc: '中間サーバーやトラッキングはありません。ネイティブ JavaScript で構築され、ブラウザと LLM を直接接続します。',
-                features_title: '主な機能とアーキテクチャ',
-                feat_engine_title: ' マルチエンジン対応',
-                feat_engine_desc: 'ChatGPT、Claude、Gemini、DeepL、SiliconFlow、および Ollama などのローカルモデルをサポート。カスタム API エンドポイントも設定可能。',
-                feat_visual_title: ' ビジュアル要素選択',
-                feat_visual_desc: 'レイアウト崩れを防止。デフォルトで主要コンテンツにフォーカスし、視覚的な操作で翻訳範囲を自由に設定できます。',
-                feat_youtube_title: ' YouTube 統合',
-                feat_youtube_desc: '2言語字幕のレンダリングとプレイヤーの最適化。AI の文脈把握を活用し、字幕上の単語をクリックするだけで即座に翻訳。',
-                feat_sync_title: ' WebDAV & ドライブ同期',
-                feat_sync_desc: 'Google ドライブまたは WebDAV を介して、カスタマイズされた API 設定と単語帳を安全に同期します。',
-                feat_vocab_title: ' 単語学習機能',
-                feat_vocab_desc: '翻訳テキストから単語を文脈や発音記号とともにローカルリストに直接保存。復習やデバイス間の同期に対応。',
-                feat_mobile_title: ' モバイルサポート',
-                feat_mobile_desc: '拡張機能をサポートするモバイルブラウザ（Android 版の Brave や Edge など）に対応し、外出先でもシームレスに翻訳できます。'
-            }
-        };
-
-        function setLang(lang) {
-            const strings = i18n[lang] || i18n['en'];
-
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (strings[key]) {
-                    el.innerHTML = strings[key];
-                }
-            });
-
-            document.documentElement.lang = lang;
-
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.getAttribute('onclick').includes(lang)) {
-                    btn.classList.add('active');
-                }
-            });
-
-            try { localStorage.setItem('mira_website_lang', lang); } catch (e) { }
-        }
-
-        // Initialize language
-        (function init() {
-            let userLang = 'en';
-            try {
-                const saved = localStorage.getItem('mira_website_lang');
-                if (saved && i18n[saved]) userLang = saved;
-                else {
-                    const browserLang = navigator.language.toLowerCase();
-                    if (browserLang.startsWith('zh-tw') || browserLang.startsWith('zh-hk')) userLang = 'zh-Hant';
-                    else if (browserLang.startsWith('zh')) userLang = 'zh-Hans';
-                    else if (browserLang.startsWith('ja')) userLang = 'ja';
-                }
-            } catch (e) { }
-            setLang(userLang);
-        })();
-    </script>
+<nav class="lang-switcher" aria-label="Language"><button class="lang-btn active" data-lang="en">EN</button><button class="lang-btn" data-lang="zh-Hans">简</button><button class="lang-btn" data-lang="zh-Hant">繁</button><button class="lang-btn" data-lang="ja">日</button></nav>
+<main class="container">
+<header class="hero">
+<a href="https://github.com/os9sur/MiraTranslator" target="_blank" rel="noopener noreferrer" class="logo-link"><img src="logo.png" alt="Mira Translator Logo" class="main-logo" onerror="this.hidden=true"></a>
+<h1>Mira Translator</h1>
+<div class="sub-tagline" data-i18n="tagline">Immersive translation and language learning for your browser.</div>
+<div class="badges"><span class="badge" data-i18n="badge1">Lightweight</span><span class="badge" data-i18n="badge2">Privacy focused</span></div>
+<p class="hero-desc" data-i18n="hero">Translate web pages, documents and video subtitles, build your vocabulary, and keep your learning materials in sync.</p>
+<aside class="platform-notice" aria-labelledby="firefox-notice-title"><strong id="firefox-notice-title" data-i18n="noticeTitle">Firefox Support Discontinued</strong><span class="notice-desc" data-i18n="noticeDesc">Mira Translator is no longer maintained for Firefox. No further maintenance or technical support will be provided, and the Firefox version is not guaranteed to continue working properly.</span><a class="notice-link" href="https://os9sur.github.io/mira-trans/72-hours-of-copy-paste.html" target="_blank" rel="noopener noreferrer" data-i18n="noticeLink">Read why Firefox support was discontinued.</a></aside>
+<div class="cta"><a class="download" href="https://chromewebstore.google.com/detail/mira-translator-web-trans/hmmllfdmkbmmfffjekhmmbhhfhhnocmn" target="_blank" rel="noopener noreferrer">Chrome</a><a class="download" href="https://microsoftedge.microsoft.com/addons/detail/ofhlbeoigddhlpompkgbmbdhpbffmife" target="_blank" rel="noopener noreferrer">Microsoft Edge</a><a class="download" href="https://chromewebstore.google.com/detail/mira-translator-web-trans/hmmllfdmkbmmfffjekhmmbhhfhhnocmn" target="_blank" rel="noopener noreferrer">Brave</a></div>
+</header>
+<section class="full-description"><h2 data-i18n="featuresTitle">Full Feature List</h2><div class="description-content" id="description"></div></section>
+<footer><strong>Mira Translator</strong> Copyright © 2026 David Bai. All rights reserved.<br><span>Contact: <a href="mailto:mira.studio@proton.me">mira.studio@proton.me</a></span></footer>
+</main>
+<script>
+const descriptions={
+en:`<p class="intro">Mira Translator is a privacy-focused browser extension for webpage translation and language learning. It brings together webpage, PDF, EPUB and video translation with AI-assisted comprehension and language-learning tools. Translate web pages, PDF documents, EPUB e-books, and YouTube and X (Twitter) video subtitles. Build your vocabulary with a personal wordbook, manage terminology with a custom glossary, and keep your learning materials in sync across devices.</p>
+<h3>Built-in Translation</h3><ul><li>Google and Bing translation are built in for everyday browsing.</li><li>Immersive bilingual webpage translation.</li><li>Bilingual YouTube subtitles.</li><li>Available for desktop browsers and supported Android browsers, including Microsoft Edge and Brave.</li></ul>
+<h3>AI Translation &amp; Learning Assistance</h3><p>This extension does not provide a free AI translation service or include built-in AI services or usage credits. To use AI translation, AI sentence analysis, AI-generated tests, video speech recognition, or image text recognition, configure an API key from a third-party provider. Pricing and usage quotas depend on the provider you choose.</p><ul><li>Connect compatible AI models and third-party translation services, with custom API endpoint support.</li><li><strong>Context-aware translation:</strong> Uses surrounding text to understand context and produce more natural translations.</li><li><strong>Custom AI translation styles:</strong> Set a different translation style for each website.</li><li><strong>AI sentence analysis:</strong> Break down sentence structure, grammar, and expressions.</li><li><strong>AI test generation:</strong> Generate personalized exercises and practice tests from words saved in your vocabulary notebook.</li><li><strong>AI speech recognition:</strong> Generate and translate subtitles for YouTube and X videos without captions.</li><li><strong>AI image recognition and translation:</strong> Send webpage images to your selected AI service for text recognition and translation.</li></ul>
+<h3>Web, Document &amp; Video Translation</h3><ul><li><strong>PDF translation:</strong> Supports text-based PDFs and preserves original mathematical formulas and symbols. Scanned or image-only PDFs are not currently supported.</li><li><strong>EPUB translation:</strong> Read and translate e-books in other languages.</li><li>Choose which parts of a webpage should be translated.</li><li>Bilingual subtitles for YouTube and X (Twitter) videos.</li><li>AI speech recognition can generate and translate subtitles for videos without captions.</li><li>YouTube subtitle preview and download, with word lookup and saving directly from subtitles.</li></ul>
+<h3>Language Learning Tools</h3><ul><li><strong>Vocabulary notebook:</strong> Save words and sentences in multiple ways and keep learning materials organized.</li><li><strong>Vocabulary highlighting:</strong> Saved words are highlighted on web pages and in YouTube subtitles.</li><li><strong>Daily review cards:</strong> Review saved words regularly and reinforce memory.</li><li><strong>Vocabulary practice:</strong> Test your knowledge of saved vocabulary.</li><li><strong>Custom glossary:</strong> Add specialized terms and preferred translations for consistent terminology.</li><li><strong>Glossary highlighting:</strong> Automatically identify and highlight glossary terms on web pages.</li></ul>
+<h3>Website Settings &amp; Translation Engines</h3><ul><li>Global translation defaults for websites.</li><li>Turn automatic translation on or off for the current website directly from the extension popup; the choice is remembered automatically.</li><li>No need to enter website addresses manually or visit a separate settings page to manage the current site.</li><li>Use the smart selector to choose webpage elements for translation.</li><li>Choose independent translation engines for webpage translation, text selection, video subtitles, instant translation, and quick input.</li></ul>
+<h3>Quick Translation Tools</h3><ul><li><strong>Hover translation:</strong> On desktop, hover over a paragraph or word and use a keyboard shortcut to translate it.</li><li><strong>Input field translation:</strong> Translate text directly inside webpage input fields without copying and pasting.</li><li><strong>Quick translation window:</strong> Open a translation window on any webpage with a keyboard shortcut.</li><li><strong>Smart caching:</strong> Reuses results separately for each translation engine to reduce duplicate requests. Cached AI translations can also be reused by traditional neural machine translation (NMT) engines.</li></ul>
+<h3>Cross-Device &amp; Cross-Browser Sync</h3><p>Use your own WebDAV, Google Drive, or OneDrive account to sync your vocabulary notebook, glossary, and related settings across devices and supported browsers. Sync uses your own cloud account. Data is transferred through the cloud service you choose and is not routed through Mira's servers.</p>
+<h3>Privacy Protection</h3><p>Mira Translator does not collect your browsing content. Your API key is stored locally, and AI requests are sent directly from your browser to the third-party provider you choose, without passing through Mira's servers. How your data is handled after it reaches the provider is subject to that provider's privacy policy.</p>`,
+'zh-Hans':`<p class="intro">Mira Translator 是一款注重隐私与安全的浏览器扩展，专注于网页翻译和语言学习。它整合了网页、PDF、EPUB 及视频翻译，以及 AI 辅助理解和语言学习工具。支持翻译网页、PDF 文档、EPUB 电子书，以及 YouTube 和 X（Twitter）视频字幕。你可以使用个人生词本积累词汇，通过自定义术语表管理专业词汇，并在不同设备之间同步学习资料。</p>
+<h3>内置翻译</h3><ul><li>内置 Google 和 Bing 翻译，满足日常浏览需求。</li><li>网页沉浸式双语翻译。</li><li>YouTube 双语字幕。</li><li>支持桌面浏览器，以及 Microsoft Edge、Brave 等支持扩展的 Android 浏览器。</li></ul>
+<h3>AI 翻译与学习辅助</h3><p>本扩展不提供免费的 AI 翻译服务，也不内置 AI 服务或使用额度。如需使用 AI 翻译、AI 句子分析、AI 生成测试、视频语音识别或图片文字识别，需要配置第三方服务提供商的 API Key。价格和可用额度取决于你选择的服务商。</p><ul><li>连接兼容的 AI 模型和第三方翻译服务，并支持自定义 API 地址。</li><li><strong>上下文翻译：</strong>结合周围文本理解语境，让译文更加自然。</li><li><strong>自定义 AI 翻译风格：</strong>可以为不同网站设置不同的翻译风格。</li><li><strong>AI 句子分析：</strong>分析句子结构、语法和表达方式。</li><li><strong>AI 生成测试：</strong>根据生词本中保存的单词生成个性化练习和测试。</li><li><strong>AI 语音识别：</strong>为没有字幕的 YouTube 和 X 视频生成并翻译字幕。</li><li><strong>AI 图片识别与翻译：</strong>将网页图片发送到你选择的 AI 服务进行文字识别和翻译。</li></ul>
+<h3>网页、文档与视频翻译</h3><ul><li><strong>PDF 翻译：</strong>支持文本型 PDF，并在翻译时保留原有数学公式和符号。目前不支持扫描版或纯图片 PDF。</li><li><strong>EPUB 翻译：</strong>阅读并翻译其他语言的电子书。</li><li>可选择网页中需要翻译的区域。</li><li>支持 YouTube 和 X（Twitter）视频双语字幕。</li><li>对于没有字幕的视频，可使用 AI 语音识别生成并翻译字幕。</li><li>支持 YouTube 字幕预览和下载，也可以直接从字幕中查词并收藏。</li></ul>
+<h3>语言学习工具</h3><ul><li><strong>生词本：</strong>通过多种方式保存单词和句子，整理学习资料。</li><li><strong>生词高亮：</strong>已收藏的单词会自动在网页和 YouTube 字幕中高亮显示。</li><li><strong>每日复习卡片：</strong>定期复习生词本中的单词，强化记忆。</li><li><strong>词汇练习：</strong>测试自己对已保存词汇的掌握程度。</li><li><strong>自定义术语表：</strong>添加专业术语和偏好译法，保持术语一致。</li><li><strong>术语高亮：</strong>自动识别并高亮网页中的术语。</li></ul>
+<h3>网站设置与翻译引擎</h3><ul><li>设置适用于网站的全局翻译默认选项。</li><li>可直接在扩展弹窗中开启或关闭当前网站的自动翻译，选择会自动记忆。</li><li>无需手动输入网址，也无需进入单独的设置页面管理当前网站。</li><li>使用智能选取器选择网页中需要翻译的元素。</li><li>可分别为网页翻译、划词翻译、视频字幕、即时翻译和快捷输入选择不同的翻译引擎。</li></ul>
+<h3>快捷翻译工具</h3><ul><li><strong>悬停翻译：</strong>在桌面端将鼠标悬停在段落或单词上，使用快捷键即可翻译。</li><li><strong>输入框翻译：</strong>直接翻译网页输入框中的文字，无需复制粘贴。</li><li><strong>快速翻译窗口：</strong>通过快捷键在任意网页打开翻译窗口。</li><li><strong>智能缓存：</strong>按翻译引擎分别复用翻译结果，减少重复请求。缓存的 AI 翻译结果也可以供传统神经网络机器翻译（NMT）引擎复用。</li></ul>
+<h3>跨设备与跨浏览器同步</h3><p>使用自己的 WebDAV、Google Drive 或 OneDrive 账户，在不同设备和受支持的浏览器之间同步生词本、术语表及相关设置。同步使用你自己的云账户，数据通过你选择的云服务传输，不经过 Mira 的服务器。</p>
+<h3>隐私保护</h3><p>Mira Translator 不会收集你的浏览内容。API Key 保存在本地，AI 请求由浏览器直接发送到你选择的第三方服务提供商，不经过 Mira 的服务器。数据到达服务提供商后如何处理，取决于该提供商的隐私政策。</p>`,
+'zh-Hant':`<p class="intro">Mira Translator 是一款重視隱私與安全的瀏覽器擴充功能，專注於網頁翻譯與語言學習。它整合網頁、PDF、EPUB 及影片翻譯，以及 AI 輔助理解與語言學習工具。支援翻譯網頁、PDF 文件、EPUB 電子書，以及 YouTube 和 X（Twitter）影片字幕。你可以使用個人單字本累積詞彙，透過自訂術語表管理專業詞彙，並在不同裝置之間同步學習資料。</p>
+<h3>內建翻譯</h3><ul><li>內建 Google 與 Bing 翻譯，滿足日常瀏覽需求。</li><li>網頁沉浸式雙語翻譯。</li><li>YouTube 雙語字幕。</li><li>支援桌面瀏覽器，以及 Microsoft Edge、Brave 等支援擴充功能的 Android 瀏覽器。</li></ul>
+<h3>AI 翻譯與學習輔助</h3><p>本擴充功能不提供免費 AI 翻譯服務，也不內建 AI 服務或使用額度。如需使用 AI 翻譯、AI 句子分析、AI 生成測驗、影片語音辨識或圖片文字辨識，必須設定第三方服務提供者的 API Key。價格與可用額度取決於你選擇的服務提供者。</p><ul><li>連接相容的 AI 模型與第三方翻譯服務，並支援自訂 API 位址。</li><li><strong>上下文翻譯：</strong>結合周圍文字理解語境，讓譯文更加自然。</li><li><strong>自訂 AI 翻譯風格：</strong>可為不同網站設定不同的翻譯風格。</li><li><strong>AI 句子分析：</strong>分析句子結構、文法與表達方式。</li><li><strong>AI 生成測驗：</strong>根據單字本中儲存的單字產生個人化練習與測驗。</li><li><strong>AI 語音辨識：</strong>為沒有字幕的 YouTube 和 X 影片產生並翻譯字幕。</li><li><strong>AI 圖片辨識與翻譯：</strong>將網頁圖片傳送至你選擇的 AI 服務進行文字辨識與翻譯。</li></ul>
+<h3>網頁、文件與影片翻譯</h3><ul><li><strong>PDF 翻譯：</strong>支援文字型 PDF，並在翻譯時保留原有數學公式與符號。目前不支援掃描版或純圖片 PDF。</li><li><strong>EPUB 翻譯：</strong>閱讀並翻譯其他語言的電子書。</li><li>可選擇網頁中需要翻譯的區域。</li><li>支援 YouTube 和 X（Twitter）影片雙語字幕。</li><li>對於沒有字幕的影片，可使用 AI 語音辨識產生並翻譯字幕。</li><li>支援 YouTube 字幕預覽與下載，也可直接從字幕查詢並收藏單字。</li></ul>
+<h3>語言學習工具</h3><ul><li><strong>單字本：</strong>透過多種方式儲存單字與句子，整理學習資料。</li><li><strong>單字高亮：</strong>已收藏的單字會自動在網頁與 YouTube 字幕中高亮顯示。</li><li><strong>每日複習卡片：</strong>定期複習單字本中的單字，強化記憶。</li><li><strong>詞彙練習：</strong>測試自己對已儲存詞彙的掌握程度。</li><li><strong>自訂術語表：</strong>新增專業術語與偏好譯法，維持術語一致。</li><li><strong>術語高亮：</strong>自動識別並高亮網頁中的術語。</li></ul>
+<h3>網站設定與翻譯引擎</h3><ul><li>設定適用於網站的全域翻譯預設選項。</li><li>可直接在擴充功能彈出視窗中開啟或關閉目前網站的自動翻譯，選擇會自動記憶。</li><li>無需手動輸入網址，也無需進入獨立設定頁面管理目前網站。</li><li>使用智慧選取器選擇網頁中需要翻譯的元素。</li><li>可分別為網頁翻譯、劃詞翻譯、影片字幕、即時翻譯與快捷輸入選擇不同的翻譯引擎。</li></ul>
+<h3>快捷翻譯工具</h3><ul><li><strong>懸停翻譯：</strong>在桌面端將滑鼠移至段落或單字上，使用快捷鍵即可翻譯。</li><li><strong>輸入框翻譯：</strong>直接翻譯網頁輸入框中的文字，無需複製貼上。</li><li><strong>快速翻譯視窗：</strong>透過快捷鍵在任何網頁開啟翻譯視窗。</li><li><strong>智慧快取：</strong>依翻譯引擎分別重複使用翻譯結果，減少重複請求。快取的 AI 翻譯結果也可供傳統神經網路機器翻譯（NMT）引擎重複使用。</li></ul>
+<h3>跨裝置與跨瀏覽器同步</h3><p>使用自己的 WebDAV、Google Drive 或 OneDrive 帳戶，在不同裝置與支援的瀏覽器之間同步單字本、術語表及相關設定。同步使用你自己的雲端帳戶，資料透過你選擇的雲端服務傳輸，不會經過 Mira 的伺服器。</p>
+<h3>隱私保護</h3><p>Mira Translator 不會收集你的瀏覽內容。API Key 儲存在本機，AI 請求由瀏覽器直接傳送至你選擇的第三方服務提供者，不會經過 Mira 的伺服器。資料到達服務提供者後如何處理，取決於該提供者的隱私權政策。</p>`,
+ja:`<p class="intro">Mira Translator は、プライバシーとセキュリティを重視した、Webページ翻訳と言語学習のためのブラウザー拡張機能です。Webページ、PDF、EPUB、動画の翻訳に加え、AIによる理解支援と言語学習ツールを備えています。Webページ、PDF文書、EPUB電子書籍、YouTubeおよびX（Twitter）の動画字幕を翻訳できます。単語帳で語彙を蓄積し、カスタム用語集で専門用語を管理し、学習データを複数のデバイス間で同期できます。</p>
+<h3>内蔵翻訳</h3><ul><li>日常の閲覧に使えるGoogle翻訳とBing翻訳を内蔵。</li><li>Webページの没入型二言語翻訳。</li><li>YouTubeの二言語字幕。</li><li>デスクトップブラウザー、およびMicrosoft EdgeやBraveなど拡張機能に対応したAndroidブラウザーで利用できます。</li></ul>
+<h3>AI翻訳と言語学習支援</h3><p>本拡張機能は無料のAI翻訳サービスや、内蔵AIサービス・利用クレジットを提供しません。AI翻訳、AI文章分析、AIテスト生成、動画音声認識、画像内テキスト認識を利用するには、サードパーティプロバイダーのAPIキーを設定する必要があります。料金や利用可能な上限は、選択したプロバイダーによって異なります。</p><ul><li>互換性のあるAIモデルやサードパーティ翻訳サービスに接続でき、カスタムAPIエンドポイントにも対応。</li><li><strong>文脈を考慮した翻訳：</strong>周囲の文章を参照して文脈を理解し、より自然な訳文を生成します。</li><li><strong>AI翻訳スタイルのカスタマイズ：</strong>Webサイトごとに異なる翻訳スタイルを設定できます。</li><li><strong>AI文章分析：</strong>文の構造、文法、表現を分析します。</li><li><strong>AIテスト生成：</strong>単語帳に保存した単語から、個人向けの練習問題やテストを生成します。</li><li><strong>AI音声認識：</strong>字幕のないYouTubeやXの動画から字幕を生成し、翻訳します。</li><li><strong>AI画像認識・翻訳：</strong>Webページの画像を選択したAIサービスに送信し、文字を認識して翻訳します。</li></ul>
+<h3>Web・文書・動画の翻訳</h3><ul><li><strong>PDF翻訳：</strong>テキスト形式のPDFに対応し、翻訳時に元の数式や記号を保持します。スキャン画像や画像のみのPDFには現在対応していません。</li><li><strong>EPUB翻訳：</strong>外国語の電子書籍を読んで翻訳できます。</li><li>Webページ内で翻訳する範囲を選択できます。</li><li>YouTubeおよびX（Twitter）動画の二言語字幕に対応。</li><li>字幕のない動画では、AI音声認識で字幕を生成して翻訳できます。</li><li>YouTube字幕のプレビューとダウンロードに対応し、字幕から単語を検索して保存できます。</li></ul>
+<h3>語学学習ツール</h3><ul><li><strong>単語帳：</strong>さまざまな方法で単語や文章を保存し、学習資料を整理できます。</li><li><strong>単語のハイライト：</strong>保存した単語をWebページやYouTube字幕上で自動的に強調表示します。</li><li><strong>毎日の復習カード：</strong>単語帳の単語を定期的に復習し、記憶を定着させます。</li><li><strong>語彙トレーニング：</strong>保存した単語の理解度を確認できます。</li><li><strong>カスタム用語集：</strong>専門用語と優先する訳語を登録し、用語の一貫性を保ちます。</li><li><strong>用語のハイライト：</strong>Webページ上の用語を自動的に識別して強調表示します。</li></ul>
+<h3>サイト設定と翻訳エンジン</h3><ul><li>Webサイトに適用する全体の翻訳初期設定。</li><li>拡張機能のポップアップから、現在のサイトの自動翻訳を直接オン・オフできます。選択内容は自動的に記憶されます。</li><li>サイトの設定を変更するために、URLを手動入力したり別の設定ページを開いたりする必要はありません。</li><li>スマートセレクターで翻訳対象のWebページ要素を選択できます。</li><li>Webページ翻訳、テキスト選択、動画字幕、クイック翻訳、入力欄翻訳ごとに異なる翻訳エンジンを設定できます。</li></ul>
+<h3>クイック翻訳ツール</h3><ul><li><strong>ホバー翻訳：</strong>デスクトップで段落や単語にカーソルを合わせ、ショートカットキーで翻訳できます。</li><li><strong>入力欄翻訳：</strong>コピー＆ペーストせずに、Webページの入力欄内のテキストを直接翻訳できます。</li><li><strong>クイック翻訳ウィンドウ：</strong>ショートカットキーで任意のWebページ上に翻訳ウィンドウを開けます。</li><li><strong>スマートキャッシュ：</strong>翻訳エンジンごとに結果を保存・再利用して重複リクエストを減らします。キャッシュされたAI翻訳は、従来型のニューラル機械翻訳（NMT）エンジンでも再利用できます。</li></ul>
+<h3>デバイス間・ブラウザー間の同期</h3><p>自分のWebDAV、Google Drive、OneDriveアカウントを使って、単語帳、用語集、関連設定をデバイス間および対応ブラウザー間で同期できます。同期には自分のクラウドアカウントを使用します。データは選択したクラウドサービスを通じて転送され、Miraのサーバーを経由しません。</p>
+<h3>プライバシー保護</h3><p>Mira Translatorは閲覧中のコンテンツを収集しません。APIキーはローカルに保存され、AIリクエストはMiraのサーバーを経由せず、ブラウザーから選択したサードパーティプロバイダーへ直接送信されます。プロバイダーに送信された後のデータの取り扱いは、そのプロバイダーのプライバシーポリシーに従います。</p>`
+};
+const strings={
+en:{tagline:'Immersive translation and language learning for your browser.',badge1:'Lightweight',badge2:'Privacy focused',hero:'Translate web pages, documents and video subtitles, build your vocabulary, and keep your learning materials in sync.',noticeTitle:'Firefox Support Discontinued',noticeDesc:'Mira Translator is no longer maintained for Firefox. No further maintenance or technical support will be provided, and the Firefox version is not guaranteed to continue working properly.',noticeLink:'Read why Firefox support was discontinued.',featuresTitle:'Full Feature List'},
+'zh-Hans':{tagline:'为浏览器打造的沉浸式翻译与语言学习工具。',badge1:'轻量快速',badge2:'注重隐私',hero:'翻译网页、文档和视频字幕，积累词汇，并在不同设备之间同步学习资料。',noticeTitle:'已停止支持 Firefox',noticeDesc:'Mira 翻译的 Firefox 版本已停止维护。今后不再提供任何维护或技术支持，也无法保证该版本未来仍能正常运行。',noticeLink:'查看停止支持 Firefox 的原因。',featuresTitle:'完整功能介绍'},
+'zh-Hant':{tagline:'為瀏覽器打造的沉浸式翻譯與語言學習工具。',badge1:'輕量快速',badge2:'重視隱私',hero:'翻譯網頁、文件與影片字幕，累積詞彙，並在不同裝置之間同步學習資料。',noticeTitle:'已停止支援 Firefox',noticeDesc:'Mira 翻譯的 Firefox 版本已停止維護。今後不再提供任何維護或技術支援，也無法保證該版本未來仍能正常運作。',noticeLink:'查看停止支援 Firefox 的原因。',featuresTitle:'完整功能介紹'},
+ja:{tagline:'ブラウザーで使える没入型翻訳と言語学習ツール。',badge1:'軽量・高速',badge2:'プライバシー重視',hero:'Webページ、文書、動画字幕を翻訳し、語彙を増やし、学習データをデバイス間で同期できます。',noticeTitle:'Firefoxのサポート終了',noticeDesc:'Mira TranslatorのFirefox版はメンテナンスを終了しました。今後、メンテナンスやテクニカルサポートは提供されず、Firefox版が今後も正常に動作する保証はありません。',noticeLink:'Firefoxのサポートを終了した理由を読む。',featuresTitle:'機能一覧'}
+};
+function setLang(lang){const s=strings[lang]||strings.en;document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(s[k])el.textContent=s[k]});document.getElementById('description').innerHTML=descriptions[lang]||descriptions.en;document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));try{localStorage.setItem('mira_website_lang',lang)}catch(e){}}
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));let initial='en';try{const saved=localStorage.getItem('mira_website_lang');if(saved&&strings[saved])initial=saved;else{const n=navigator.language.toLowerCase();if(n.startsWith('zh-tw')||n.startsWith('zh-hk'))initial='zh-Hant';else if(n.startsWith('zh'))initial='zh-Hans';else if(n.startsWith('ja'))initial='ja'}}catch(e){}setLang(initial);
+</script>
 </body>
-
 </html>
