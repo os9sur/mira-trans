@@ -860,7 +860,9 @@
 
     const reasonsEl = document.getElementById('reasons');
 
-    REASONS.forEach((reason, i) => {
+    let visibleReasonIndex = 0;
+
+    REASONS.forEach(reason => {
       if (reason.key === 'other_reason') return;
       const item = document.createElement('div');
       item.className = 'reason-item';
@@ -873,7 +875,7 @@
       input.value = reason.key;
 
       const span = document.createElement('span');
-      span.textContent = `${i + 1}. ${reason.text}`;
+      span.textContent = `${++visibleReasonIndex}. ${reason.text}`;
 
       label.append(input, span);
       item.appendChild(label);
