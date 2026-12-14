@@ -1,11 +1,14 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noai, noimageai">
-  <meta name="description" content="Why Mira Translator for Firefox is no longer maintained: a developer's account of Mozilla's add-on review failure and its handling of developer feedback.">
-  <title>Mozilla Support: 72 Hours of Copy, Paste, and Performance Art</title>
+  <meta name="description"
+    content="Why Mira Translator for Firefox is no longer maintained: a developer's account of a confirmed add-on release-system failure and Mozilla's response to developers who reported it.">
+  <title>Mozilla Support: A So-Called Add-ons Senior Developer Relations Engineer's “72 Hours” Copy-Paste-and-Deflect
+    Performance Art</title>
   <style>
     body {
       max-width: 820px;
@@ -17,104 +20,212 @@
       font-size: 16px;
       line-height: 1.65;
     }
-    h1 { line-height: 1.2; }
-    .story-box { border: 1px solid #bbb; padding: 18px 20px; margin: 1.5em 0 2em; }
-    .story-box p:last-child { margin-bottom: 0; }
-    h2 { margin-top: 2em; line-height: 1.3; }
-    h3 { margin-top: 1.5em; }
-    p, li { margin-bottom: 0.8em; }
-    a { color: #0645ad; }
-    hr { margin: 2em 0; border: 0; border-top: 1px solid #ccc; }
-    blockquote { margin-left: 0; padding-left: 1em; border-left: 3px solid #bbb; }
+
+    h1 {
+      line-height: 1.2;
+    }
+
+    .story-box {
+      border: 1px solid #bbb;
+      padding: 18px 20px;
+      margin: 1.5em 0 2em;
+    }
+
+    .story-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin-top: 2em;
+      line-height: 1.3;
+    }
+
+    p,
+    li {
+      margin-bottom: 0.8em;
+    }
+
+    a {
+      color: #0645ad;
+    }
+
+    hr {
+      margin: 2em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
     @media (max-width: 600px) {
-      body { margin: 22px auto; padding: 0 16px; }
+      body {
+        margin: 22px auto;
+        padding: 0 16px;
+      }
     }
   </style>
 </head>
+
 <body>
   <main>
-    <h1>Mozilla Support: 72 Hours of Copy, Paste, and Performance Art</h1>
+    <h1>Mozilla Support: A So-Called Add-ons Senior Developer Relations Engineer's Copy-Paste-and-Deflect Performance
+      Art</h1>
 
     <div class="story-box">
       <p><strong>First, a little story:</strong></p>
 
-      <p>Imagine a so-called "senior" administrator visiting a doctor.</p>
+      <p>A so-called "senior" administrator goes to see a doctor.</p>
 
-      <p>The doctor asks a few straightforward questions to understand the patient's condition, but the patient immediately shouts, "You're criticizing me! You're attacking me!"</p>
+      <p>The doctor asks a few straightforward questions to understand the patient's condition, but the patient
+        immediately shouts, "You're criticizing me! You're attacking me!"</p>
 
-      <p>Then the patient notices that a few words in the doctor's questions have been used by someone else before and declares, "That means all these questions must have been fabricated by AI!"</p>
+      <p>Then the patient notices that a few words in the doctor's questions have been used by someone else before and
+        declares, "That means all these questions must have been fabricated by AI!"</p>
 
-      <p>Whenever any other doctor asks him about his symptoms or what is actually wrong, the patient simply repeats, "Please wait 72 hours."</p>
+      <p>Whenever another doctor asks him about his symptoms or what is actually wrong, the patient simply repeats,
+        "Please wait 72 hours."</p>
 
-      <p>Eventually, the doctor says, "If all you do is repeat 'Please wait 72 hours,' it makes it difficult for me to continue helping you."</p>
+      <p>Eventually, the doctor says, "If all you do is repeat 'Please wait 72 hours' instead of addressing the problem,
+        you're making me not even want to treat you anymore."</p>
 
       <p>The patient immediately shouts, "Are you threatening me?!"</p>
 
       <p>What, exactly, is the doctor supposed to do?</p>
     </div>
 
-    <p>An add-on update became stuck in Mozilla's review process. When developers reported unusual delays and raised specific questions, <strong>christos bacharakis (@mozchris)</strong>, Mozilla's “<a href="https://blog.mozilla.org/addons/2026/03/20/how-your-feedback-shapes-the-firefox-add-ons-experience/">Add-ons Senior Developer Relations Engineer</a>,” demonstrated a remarkably consistent approach: <strong>copy, paste, and repeat the standard “72-hour” response.</strong> Apparently, understanding the problem was optional; copying and pasting was enough.</p>
+    <p><strong>To be clear, this is not a complaint about Mozilla's ordinary review timelines or a demand for faster or
+        preferential treatment.</strong> This account concerns a specific abnormal interruption in the add-on release
+      system and, more importantly, how Mozilla treated the developers who tried to report it. The “72-hour” response
+      matters here because it was repeatedly used instead of engaging with the reported anomaly—not because I object to
+      waiting.</p>
 
-    <p>Mozilla later acknowledged that an internal tool had crashed, confirming that the review system had experienced an actual failure. Yet the discussion eventually shifted away from the substance of the questions. christos bacharakis explicitly claimed that my post was entirely fabricated by AI.</p>
+    <p>An update to my already published add-on became stuck in Mozilla's release process. Instead of addressing the
+      unusual pattern—a routine update that had normally cleared the process within minutes for nearly a year suddenly
+      stopped progressing—<strong>christos bacharakis (@mozchris)</strong>, Mozilla's “<a
+        href="https://blog.mozilla.org/addons/2026/03/20/how-your-feedback-shapes-the-firefox-add-ons-experience/">Add-ons
+        Senior Developer Relations Engineer</a>,” repeatedly returned to the generic “72-hour” response. The issue was
+      not that a 72-hour guideline existed; it was that the guideline was used in place of engaging with the reported
+      anomaly or investigating a possible system-side failure.</p>
 
-    <p><strong>If this is the level of professional judgment and organizational culture developers encounter when reporting a technical failure, what does it say about the engineering culture behind Firefox?</strong> And if an internal tool can fail without the problem being promptly detected, does Mozilla have even the most basic real-time monitoring and alerting in place?</p>
+    <p>Mozilla later acknowledged that an internal tool had crashed, affecting versions submitted after December 5. This
+      confirmed that the discussion concerned an actual failure in the release system, not a developer's impatience with
+      ordinary review times. Yet rather than addressing the substance of the questions, christos explicitly claimed that
+      my post was entirely fabricated by AI.</p>
 
-    <p>I cannot help wondering about the quality of the engineering practices, code, and infrastructure behind a product represented by this kind of organizational culture. <strong>A browser's reliability depends on much more than the code users can see.</strong></p>
-
-    <p><strong>I have decided to stop maintaining Mira Translator for Firefox and to stop using Firefox as a platform.</strong></p>
-
-    <p>The events that led to this decision were not simply a delayed add-on update. Mozilla's add-on release system had suffered an actual internal failure: an internal tool crashed, and some versions submitted after December 5 were not being released. Mozilla eventually acknowledged the incident and announced that it had been resolved. <a href="https://discourse.mozilla.org/t/important-incident-affecting-versions-submitted-after-the-5th-of-december/150654">Mozilla's incident announcement</a>.</p>
+    <p>His conduct went beyond failing to provide useful support. The dismissive attitude, personal insinuations, and
+      sarcastic remarks showed a serious lack of basic professional courtesy and respect. For someone whose role is to
+      represent Mozilla and support developers, this was not merely unhelpful; it was deeply unprofessional.</p>
 
     <h2>What Happened</h2>
 
     <ol>
-      <li><strong>Reply #2:</strong> christos bacharakis (@mozchris) first responded to the original poster, Btwoaone317, with information about the 72-hour review period.</li>
-      <li><strong>Reply #3:</strong> Alex then described a separate case in a few sentences: his add-on had existed for a week, he had submitted several versions, and previous updates had usually taken only minutes.</li>
-      <li><strong>Reply #4:</strong> Despite Alex's clear explanation, christos ignored those details, assumed this was Alex's first add-on, and simply repeated the “72-hour” rule. He did not address the obvious anomaly: updates that had previously taken only minutes were now delayed, which warranted investigation.</li>
-      <li><strong>Reply #5:</strong> In response to that assumption, Alex added that he also maintained a separate add-on that had been active for months.</li>
-      <li><strong>Reply #6:</strong> After seeing that exchange and finding no useful explanation for my own delay, I joined the discussion. My own update had been pending for more than 20 hours, although my updates had normally been approved within minutes for nearly a year. I explained the background because I wanted to understand what had gone wrong, not because I expected an instant review or special treatment. I also raised several specific questions about the review process:
+      <li><strong>Reply #2:</strong> christos bacharakis (@mozchris) first responded to the original poster,
+        Btwoaone317, with information about the 72-hour review period.</li>
+      <li><strong>Reply #3:</strong> Alex described a separate case in a few sentences: his add-on had already existed
+        for a week, he had submitted several versions, and previous updates had usually taken only minutes.</li>
+      <li><strong>Reply #4:</strong> Despite Alex's clear explanation, christos repeated the “72-hour” rule for new
+        add-ons without addressing the details Alex had just provided or the obvious anomaly: updates that had
+        previously taken only minutes were now delayed.</li>
+      <li><strong>Reply #5:</strong> Alex added that he also maintained a separate add-on that had been active for
+        months.</li>
+      <li><strong>Reply #6:</strong> After seeing that exchange and finding no useful explanation for my own delay, I
+        joined the discussion. My update had been pending for more than 20 hours, although my updates had normally been
+        approved within minutes for nearly a year. I explained the background because I wanted to understand what had
+        gone wrong. I also raised several practical questions about the status and handling of the submission:
         <ol>
-          <li>Had anything recently changed in the review process or in the review team's ability to handle submissions?</li>
-          <li>Were even minor updates to already published extensions—without any permission changes—now subject to manual review?</li>
-          <li>Was there a way to confirm whether submissions were simply stuck in the review queue, and what was the actual estimated review time?</li>
-          <li>Would submitting a new version reset its place in the review queue, or would it retain some or all of the time already spent waiting?</li>
+          <li>Had anything changed in how routine updates were being handled, or was a system-side problem affecting
+            submissions?</li>
+          <li>Could someone confirm whether my submission was still being processed or had become stuck because of a
+            technical issue?</li>
+          <li>Would submitting a new version reset its place in the queue, or would it retain some or all of the time
+            already spent waiting?</li>
         </ol>
-        <p>Rather than treating these as straightforward questions about the review process, christos took them as criticism directed at him personally. That interpretation is both absurd and revealing: asking a developer-relations representative to explain an apparent problem with the system is a normal request for information, not a personal attack. Apparently, even asking questions was enough to make him feel criticized.</p>
+        <p>These were straightforward questions intended to establish whether a system-side failure had interrupted an
+          otherwise routine update and what I should do next. Rather than addressing them, christos treated them as
+          criticism directed at him personally. Asking a developer-relations representative to explain an apparent
+          problem with the system is a normal request for information, not a personal attack.</p>
       </li>
-      <li><strong>Mozilla's incident announcement:</strong> Mozilla later stated that an internal tool had crashed, affecting versions submitted from December 5, and that the issue had been resolved while the backlog was being processed.</li>
-      <li><strong>Later reply #20:</strong> After the incident had been publicly acknowledged and reported as resolved, christos explicitly claimed that my post was entirely fabricated by AI—as if the events, technical background, and questions I described had simply been invented by an AI prompt. I had used AI to check the English grammar and wording. This was not merely a comment about proofreading: he presented the post itself as an AI fabrication.</li>
-      <li><strong>After the exchange:</strong> The original topic became inaccessible, and my forum account was silenced. I cannot access Mozilla's internal moderation records, so I cannot establish who changed the topic's visibility or who initiated the account restriction.</li>
+      <li><strong>Mozilla's incident announcement:</strong> Mozilla later stated that an internal tool had crashed,
+        affecting versions submitted after December 5, and that the issue had been resolved while the backlog was being
+        processed.</li>
+      <li><strong>Later reply:</strong> After the incident had been publicly acknowledged and reported as resolved,
+        christos explicitly claimed that my post was entirely fabricated by AI—as if the events, technical background,
+        and questions I described had simply been invented by an AI prompt. I had used AI to check the English grammar
+        and wording. This was not merely a comment about proofreading: he presented the post itself as an AI
+        fabrication.</li>
+      <li><strong>After the exchange:</strong> The original topic became inaccessible, and my forum account was
+        silenced. I cannot access Mozilla's internal moderation records, so I cannot establish who changed the topic's
+        visibility or who initiated the account restriction.</li>
     </ol>
 
-    <p><strong>What did AI have to do with those questions?</strong> They were concrete, relevant questions about review policy, manual review, queue status, estimated waiting times, and whether resubmission resets a queue position. Yet christos did not merely suggest that AI might have helped polish the wording; <strong>he claimed the post was entirely fabricated by AI.</strong> <strong>Were these questions really so difficult to understand that he chose to dismiss the entire post as an AI fabrication rather than answer them?</strong> Or was answering them beyond someone whose response to an unusual review delay had so far amounted to copying and pasting “72 hours”?</p>
-
-    <p><strong>Why declare the entire post an AI fabrication instead of addressing what the questions actually asked?</strong></p>
-
-    <p>Original discussion: <a href="https://discourse.mozilla.org/t/self-distribution-add-on-stuck-on-awaiting-review/150635">Self-Distribution add-on stuck on Awaiting Review</a>.</p>
+    <p>Original discussion: <a
+        href="https://discourse.mozilla.org/t/self-distribution-add-on-stuck-on-awaiting-review/150635">Self-Distribution
+        add-on stuck on Awaiting Review</a>.</p>
 
     <hr>
 
     <h2>Questions Mozilla Should Be Able to Answer</h2>
 
     <ol>
-      <li><strong>Does this performance match the title “Add-ons Senior Developer Relations Engineer”?</strong> What practical value is Mozilla getting—and what exactly is it paying for—if a developer can explain an unusual problem in two or three sentences and receive little more than a copied-and-pasted waiting-time rule? Is repeating “72 hours” the extent of the support Mozilla considers meaningful? Perhaps the real objective is to discourage developers from maintaining add-ons. After all, Firefox already seems to have so many developers and such a rapidly expanding global user base that Mozilla must be looking for ways to slow that growth down.</li>
-      <li><strong>Is identifying a problem now considered a personal attack?</strong> If a doctor points out a patient's medical problem, should the doctor be accused of attacking the patient rather than addressing the condition? Why was it apparently easier to question a developer's motives than to engage with the technical facts?</li>
-      <li><strong>Does christos bacharakis believe that rubbing two sticks together to make fire is somehow more advanced than using a lighter?</strong> <strong>Is painstakingly typing every line of code in Notepad more professional than using an IDE with code completion and diagnostics?</strong> <strong>And, by the same logic, should a developer use a paper dictionary to check every sentence's grammar just to avoid having the entire post dismissed as something supposedly fabricated by AI?</strong></li>
-      <li><strong>If a moderator declares an entire post to be fabricated by AI, does that somehow make the questions in it disappear—or relieve him of the need to address them?</strong> Is dismissing a developer's entire account as an AI fabrication an acceptable substitute for engaging with the issues raised?</li>
-      <li>When a staff member participates in a dispute while also holding moderation authority, what safeguards ensure that this authority is exercised impartially? What independent review is available when a discussion becomes inaccessible or an account is restricted after a disagreement? I cannot see Mozilla's internal moderation records, so I am asking for an explanation rather than claiming to know who made those decisions.</li>
-      <li>What standards does Mozilla use to select, evaluate, and oversee people entrusted with representing the organization to developers? Are technical understanding, professional judgment, the ability to read a short explanation accurately, and the willingness to investigate an obvious anomaly actually part of those standards—or is a job title and a stock response considered sufficient?</li>
-      <li><strong>Finally, if Mozilla handles a developer's report about a genuine technical failure this way, why should ordinary users feel confident that their interests will be taken seriously?</strong> If user data were lost, exposed, or compromised, would they receive the same canned explanations, assumptions about their motives, and lack of meaningful investigation? Why should anyone trust a product's reliability when the organization responsible for it appears so unwilling to engage seriously with reports that something has gone wrong?</li>
+      <li><strong>Does this performance match the title “Add-ons Senior Developer Relations Engineer”?</strong> What
+        practical value is Mozilla getting if a developer can explain an unusual system problem in a few sentences and
+        receive little more than a copied-and-pasted waiting-period rule? Is repeating “72 hours” considered meaningful
+        support even when the issue being reported is a possible system failure rather than an ordinary review delay?
+        Perhaps the real objective is to discourage developers from maintaining add-ons. After all, Firefox already
+        seems to have so many developers and such a rapidly expanding global user base that Mozilla must be looking for
+        ways to slow that growth down.</li>
+      <li><strong>Is identifying a system failure now considered a personal attack?</strong> Why was it apparently
+        easier to question a developer's motives than to engage with the technical facts and investigate the reported
+        anomaly?</li>
+      <li><strong>Does christos bacharakis believe that rubbing two sticks together to make fire is somehow more
+          advanced than using a lighter?</strong> <strong>Is painstakingly typing every line of code in Notepad more
+          professional than using an IDE with code completion and diagnostics?</strong> <strong>And, by the same logic,
+          should a developer use a paper dictionary to check every sentence's grammar just to avoid having an entire
+          post dismissed as something supposedly fabricated by AI?</strong></li>
+      <li><strong>Why did christos claim that my entire post was fabricated by AI when the facts, experience, and
+          questions were mine, and AI was used only to check my English?</strong> Does making that accusation somehow
+        remove the obligation to address the issues raised?</li>
+      <li><strong>When a staff member participates in a dispute while also holding moderation authority, what safeguards
+          ensure that this authority is exercised impartially?</strong> What independent review is available when a
+        discussion becomes inaccessible or an account is restricted after a disagreement? I cannot see Mozilla's
+        internal moderation records, so I am asking for an explanation rather than claiming to know who made those
+        decisions.</li>
+      <li><strong>Does Mozilla consider this acceptable professional conduct for someone entrusted with representing the
+          organization to developers?</strong> What standards does Mozilla use to select, evaluate, and oversee such
+        representatives? Are technical understanding, sound judgment, basic courtesy, and a willingness to investigate
+        an obvious anomaly part of those standards—or is a job title and a stock response considered sufficient?</li>
+      <li><strong>Finally, if Mozilla handles a developer's report about a genuine technical failure this way, why
+          should ordinary users feel confident that their interests will be taken seriously?</strong> If user data were
+        lost, exposed, or compromised, would they receive the same canned explanations, assumptions about their motives,
+        and lack of meaningful investigation?</li>
     </ol>
 
     <hr>
 
+    <p>This incident has made me question far more than Mozilla's developer-relations standards. When someone entrusted
+      with representing Mozilla to developers responds to a confirmed technical failure with canned replies, dismisses
+      concrete questions, and turns the discussion into personal accusations, it raises a much bigger concern about the
+      organizational culture and standards this conduct appears to reflect.</p>
 
-    <p>Mozilla's handling of this incident has made me question not only its developer-relations standards, but also the broader engineering culture behind Firefox. A reliable product requires more than code that works when everything goes right. It requires an organization capable of recognizing failures, investigating them, communicating honestly, and taking responsibility when things go wrong. Those are not optional public-relations skills; they are part of what makes software trustworthy.</p>
+    <p><strong>If this is the level of technical judgment, professionalism, and accountability demonstrated by someone
+        representing Mozilla, what confidence should I have in the engineering organization behind Firefox?</strong>
+      Does the same lack of rigor and responsibility also extend to its engineering practices, code quality, testing,
+      monitoring, and infrastructure? I cannot conclude that Firefox's code is defective based on one employee's conduct
+      alone. But this experience has made me seriously question whether the same attitudes and standards exist elsewhere
+      in the organization. A browser's reliability depends on much more than the code users can see. It depends on the
+      competence, discipline, and accountability of the people and processes behind it.</p>
+
+    <p><strong>I have therefore decided to stop maintaining Mira Translator for Firefox and to stop using Firefox as a
+        platform.</strong> This decision follows from what this incident revealed about the person representing Mozilla
+      to developers, the organizational culture this conduct appears to reflect, and the doubts it has raised about the
+      engineering standards behind the product itself. I no longer have the confidence required to continue investing my
+      time in, or entrusting my browsing experience to, this platform.</p>
 
     <hr>
 
-    <p><strong>Mira Translator for Firefox is no longer maintained.</strong> No further maintenance or technical support will be provided, and I cannot guarantee that the Firefox version will continue to function properly in the future. Development will focus on Chrome, Microsoft Edge, and Brave.</p>
+    <p><strong>Mira Translator for Firefox is no longer maintained.</strong> No further maintenance or technical support
+      will be provided, and I cannot guarantee that the Firefox version will continue to function properly in the
+      future. Development will focus on Chrome, Microsoft Edge, and Brave.</p>
 
   </main>
 </body>
+
 </html>
